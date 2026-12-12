@@ -170,7 +170,9 @@ function card(entry) {
   fork.title = '本账号的 fork，用于固定版本'; 
   fork.textContent = '⑂ 固定版本';
 
-  foot.append(fork, scenarioNode(entry.scenario));
+  foot.append(fork);
+  // 归档条目不再提示“笔记待补”
+  if (entry.category !== ARCHIVE) foot.append(scenarioNode(entry.scenario));
 
   li.append(top, chips, why, foot);
   return li;
