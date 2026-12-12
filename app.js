@@ -66,15 +66,6 @@ function chip(text, kind = 'plain') {
   return el;
 }
 
-function scenarioNode(scenario) {
-  const el = document.createElement('span');
-  const text = String(scenario ?? '').trim();
-  const isTodo = !text || text.startsWith('📝') || text === '—';
-  el.className = 'scenario' + (isTodo ? ' todo' : '');
-  el.textContent = isTodo ? '笔记待补' : text;
-  return el;
-}
-
 /* ------------------------------------------------------------- 数据 */
 
 async function fetchJson(url, timeout = 4500) {
@@ -108,7 +99,7 @@ async function load() {
 function matches(entry) {
   if (state.cat !== '全部' && entry.category !== state.cat) return false;
   if (!state.q) return true;
-  const hay = [entry.name, entry.upstream, entry.why, entry.scenario, entry.lang]
+  const hay = [entry.name, entry.upstream, entry.why, entry.lang]
     .join(' ')
     .toLowerCase();
   return hay.includes(state.q.toLowerCase());
@@ -170,9 +161,8 @@ function card(entry) {
   fork.title = '本账号的 fork，用于固定版本'; 
   fork.textContent = '⑂ 固定版本';
 
+  // 实践笔记涉及真实案例与数据，不公开渲染（与 sync.py 的 PUBLISH_SCENARIO 保持一致）
   foot.append(fork);
-  // 归档条目不再提示“笔记待补”
-  if (entry.category !== ARCHIVE) foot.append(scenarioNode(entry.scenario));
 
   li.append(top, chips, why, foot);
   return li;
@@ -211,13 +201,10 @@ function section(category, entries) {
 function renderStats(data) {
   const active = data.filter((d) => d.category !== ARCHIVE);
   const stars = active.reduce((sum, d) => sum + (d.upstream_stars || 0), 0);
-  const notes = active.filter((d) => d.scenario && !String(d.scenario).startsWith('📝')).length;
-
   const items = [
     ['项目', active.length],
     ['方向', CATEGORIES.filter((c) => active.some((d) => d.category === c)).length],
     ['上游累计 star', fmtNum(stars)],
-    ['已有实践笔记', notes],
   ];
 
   $('#stats').innerHTML = items

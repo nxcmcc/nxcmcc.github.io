@@ -19,7 +19,10 @@ LLM 工程化工具精选索引的展示站 —— 零依赖静态页，无构�
 ## 更新内容
 
 内容不要在本仓库改 —— 去 [`nxcmcc/nxcmcc`](https://github.com/nxcmcc/nxcmcc) 修改 `data/repos.json` 的
-`why` / `scenario` 字段，站点会自动跟随。
+`why` 字段，站点会自动跟随。
+
+> `scenario`（实践笔记）字段**不在页面渲染**：内容涉及真实案例与运行数据，仅限内部使用。
+> 开关见 `nxcmcc/nxcmcc` 的 `scripts/sync.py` → `PUBLISH_SCENARIO`。
 
 ## 免责声明
 
