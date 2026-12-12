@@ -28,11 +28,13 @@ const LICENSE_LABEL = {
 const PERMISSIVE = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|Unlicense|MPL-2\.0|0BSD)$/;
 
 // 能力标签：仅从公开文档推断，非实测（与 README 的说明保持一致）
+// 只标「能区分选型」的特征。开源可私有化、提供 HTTP 接口这类通用前提一律不标 ——
+// 都标等于没标。判定标准见 README。
 const CAPS = [
-  { key: 'private', label: '私域', hint: '可完全离线/私有化部署，不依赖厂商云服务' },
-  { key: 'fullstack', label: '全栈', hint: '自带管理界面与端到端链路，能独立成站' },
-  { key: 'api', label: 'API', hint: '对外提供可集成接口（非纯 SDK 或纯文档）' },
-  { key: 'compress', label: '压缩', hint: '提供量化、压缩或显存优化能力' },
+  { key: 'fullstack', label: '整站', hint: '装完即有管理界面与端到端链路，可直接对外服务' },
+  { key: 'openai', label: 'OpenAI 兼容', hint: '文档明确的 OpenAI 格式接口，接现有系统不用改代码' },
+  { key: 'quant', label: '内置量化', hint: '项目自带量化/压缩能力（AWQ/GPTQ/FP8/QLoRA）' },
+  { key: 'k8s', label: 'K8s 原生', hint: '以 Operator/CRD 交付，而非仅 Helm chart 或镜像' },
 ];
 
 const state = { data: [], cat: '全部', q: '', sort: 'stars', source: '', caps: new Set() };
@@ -100,8 +102,7 @@ async function load() {
 function matches(entry) {
   if (state.cat !== '全部' && entry.category !== state.cat) return false;
   for (const key of state.caps) {
-    const value = (entry.caps || {})[key];
-    if (value !== true && value !== 'partial') return false;
+    if ((entry.caps || {})[key] !== true) return false;
   }
   if (!state.q) return true;
   const hay = [entry.name, entry.upstream, entry.why, entry.lang]
@@ -150,11 +151,9 @@ function card(entry) {
   if (entry.lang) chips.append(chip(entry.lang, 'plain'));
 
   CAPS.forEach((cap) => {
-    const value = (entry.caps || {})[cap.key];
-    if (value !== true && value !== 'partial') return;
-    const el = chip(cap.label + (value === 'partial' ? '*' : ''), 'cap');
-    if (value === 'partial') el.classList.add('is-partial');
-    el.title = cap.hint + (value === 'partial' ? '（部分支持）' : '');
+    if ((entry.caps || {})[cap.key] !== true) return;
+    const el = chip(cap.label, 'cap');
+    el.title = cap.hint;
     chips.append(el);
   });
   if (entry.ahead_by > 0) chips.append(chip(`本地 +${entry.ahead_by} 提交`, 'ok'));
@@ -219,7 +218,6 @@ function renderStats(data) {
     ['项目', active.length],
     ['方向', CATEGORIES.filter((c) => active.some((d) => d.category === c)).length],
     ['上游累计 star', fmtNum(stars)],
-    ['可私有化部署', active.filter((d) => (d.caps || {}).private === true).length],
   ];
 
   $('#stats').innerHTML = items
@@ -258,10 +256,7 @@ function renderCapFilters(data) {
   nav.innerHTML = '';
 
   CAPS.forEach((cap) => {
-    const n = active.filter((d) => {
-      const v = (d.caps || {})[cap.key];
-      return v === true || v === 'partial';
-    }).length;
+    const n = active.filter((d) => (d.caps || {})[cap.key] === true).length;
     if (!n) return;
 
     const btn = document.createElement('button');

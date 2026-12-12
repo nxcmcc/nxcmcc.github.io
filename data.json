@@ -18,10 +18,10 @@
     "my_pushed": "2026-08-13",
     "behind_by": 7559,
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": true
+      "openai": true,
+      "quant": true,
+      "k8s": false
     }
   },
   {
@@ -43,10 +43,10 @@
     "my_pushed": "2026-08-13",
     "behind_by": 8301,
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": true
+      "openai": true,
+      "quant": true,
+      "k8s": false
     }
   },
   {
@@ -68,10 +68,10 @@
     "my_pushed": "2026-10-21",
     "behind_by": 6,
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": true
+      "openai": true,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -93,10 +93,10 @@
     "my_pushed": "2026-08-12",
     "behind_by": 2,
     "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": true
+      "fullstack": false,
+      "openai": true,
+      "quant": true,
+      "k8s": false
     }
   },
   {
@@ -118,10 +118,10 @@
     "my_pushed": "2026-09-15",
     "behind_by": 608,
     "caps": {
-      "private": true,
       "fullstack": true,
-      "api": true,
-      "compress": "partial"
+      "openai": true,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -143,10 +143,10 @@
     "my_pushed": "2026-08-10",
     "behind_by": 61,
     "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": "partial",
-      "compress": true
+      "fullstack": false,
+      "openai": false,
+      "quant": true,
+      "k8s": false
     }
   },
   {
@@ -167,12 +167,7 @@
     "upstream_pushed": "2026-12-10",
     "my_pushed": "2026-08-13",
     "behind_by": 421,
-    "caps": {
-      "private": true,
-      "fullstack": false,
-      "api": false,
-      "compress": "partial"
-    }
+    "caps": null
   },
   {
     "name": "dify",
@@ -193,10 +188,10 @@
     "my_pushed": "2026-08-13",
     "behind_by": 3644,
     "caps": {
-      "private": true,
       "fullstack": true,
-      "api": true,
-      "compress": false
+      "openai": false,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -218,10 +213,10 @@
     "my_pushed": "2026-08-14",
     "behind_by": 3419,
     "caps": {
-      "private": true,
       "fullstack": true,
-      "api": true,
-      "compress": false
+      "openai": true,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -243,10 +238,10 @@
     "my_pushed": "2026-08-13",
     "behind_by": 1109,
     "caps": {
-      "private": true,
       "fullstack": true,
-      "api": true,
-      "compress": false
+      "openai": true,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -267,12 +262,7 @@
     "upstream_pushed": "2026-12-11",
     "my_pushed": "2026-08-13",
     "behind_by": 19310,
-    "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "langchain",
@@ -292,12 +282,7 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
     "behind_by": 814,
-    "caps": {
-      "private": true,
-      "fullstack": false,
-      "api": false,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "pi",
@@ -317,12 +302,7 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
     "behind_by": 6666,
-    "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "langgraph",
@@ -342,12 +322,7 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-12",
     "behind_by": 376,
-    "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": false,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "awesome-deepseek-agent",
@@ -367,12 +342,7 @@
     "upstream_pushed": "2026-09-17",
     "my_pushed": "2026-06-17",
     "behind_by": 5,
-    "caps": {
-      "private": false,
-      "fullstack": false,
-      "api": false,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "modelscope",
@@ -392,12 +362,7 @@
     "upstream_pushed": "2026-11-26",
     "my_pushed": "2026-08-04",
     "behind_by": 36,
-    "caps": {
-      "private": true,
-      "fullstack": false,
-      "api": true,
-      "compress": "partial"
-    }
+    "caps": null
   },
   {
     "name": "huggingface_hub",
@@ -417,12 +382,7 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-12",
     "behind_by": 402,
-    "caps": {
-      "private": true,
-      "fullstack": false,
-      "api": true,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "ComfyUI",
@@ -443,10 +403,10 @@
     "my_pushed": "2026-08-13",
     "behind_by": 774,
     "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": "partial"
+      "fullstack": true,
+      "openai": false,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -467,12 +427,7 @@
     "upstream_pushed": "2018-03-27",
     "my_pushed": "2018-03-27",
     "behind_by": 0,
-    "caps": {
-      "private": false,
-      "fullstack": false,
-      "api": false,
-      "compress": false
-    }
+    "caps": null
   },
   {
     "name": "litellm",
@@ -493,10 +448,10 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-12-12",
     "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": false
+      "fullstack": false,
+      "openai": true,
+      "quant": false,
+      "k8s": false
     }
   },
   {
@@ -518,10 +473,10 @@
     "upstream_pushed": "2026-11-30",
     "my_pushed": "2026-11-30",
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": false
+      "openai": false,
+      "quant": false,
+      "k8s": true
     }
   },
   {
@@ -543,10 +498,10 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-12-12",
     "caps": {
-      "private": true,
-      "fullstack": "partial",
-      "api": true,
-      "compress": "partial"
+      "fullstack": false,
+      "openai": false,
+      "quant": false,
+      "k8s": true
     }
   },
   {
@@ -567,12 +522,7 @@
     "behind_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-12-12",
-    "caps": {
-      "private": true,
-      "fullstack": false,
-      "api": "partial",
-      "compress": "partial"
-    }
+    "caps": null
   },
   {
     "name": "kueue",
@@ -593,10 +543,10 @@
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-12-12",
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": false
+      "openai": false,
+      "quant": false,
+      "k8s": true
     }
   },
   {
@@ -618,10 +568,10 @@
     "upstream_pushed": "2026-12-09",
     "my_pushed": "2026-12-09",
     "caps": {
-      "private": true,
       "fullstack": false,
-      "api": true,
-      "compress": false
+      "openai": false,
+      "quant": false,
+      "k8s": true
     }
   }
 ]
