@@ -4,7 +4,10 @@ LLM 工程化工具精选索引的展示站 —— 零依赖静态页，无构�
 
 - **数据源**：[`nxcmcc/nxcmcc/data/repos.json`](https://github.com/nxcmcc/nxcmcc/blob/main/data/repos.json)，由该仓库的
   `scripts/sync.py` 每日自动刷新
-- **加载策略**：运行时优先拉取远程最新 JSON，失败则回退到本仓库的 `data.json` 快照
+- **加载策略**：页面只读**同源** `data.json`；跨仓库取数由 `.github/workflows/sync-data.yml`
+  每日在服务端完成并提交快照
+  > 为什么不直接在前端拉远程 JSON：`raw.githubusercontent.com` 的 CDN 按 `Accept-Encoding`
+  > 分出 gzip / identity 两个缓存条目，浏览器稳定命中旧版本，前端加时间戳也绕不过去。实测结论。
 - **本地预览**：`python3 -m http.server 8787` 后访问 http://127.0.0.1:8787/
 
 ## 结构

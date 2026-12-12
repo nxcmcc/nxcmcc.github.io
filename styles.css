@@ -164,6 +164,38 @@ a:hover { text-decoration-color: currentColor; }
 
 .tools { display: flex; gap: .5rem; align-items: center; }
 
+/* 能力筛选行 */
+.caps-row {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .15rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--line);
+}
+.caps-label {
+  font: 500 .72rem/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+.caps-hint {
+  margin-left: auto;
+  font: 400 .72rem var(--sans);
+  color: var(--fg-faint);
+}
+.caps-row .filters button {
+  padding: .35rem .6rem;
+  font-size: .78rem;
+}
+.caps-row .filters button[aria-pressed="true"] {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
 .search {
   display: flex;
   align-items: center;
@@ -292,6 +324,8 @@ main { padding: 2rem 0 4rem; }
 .chip--warn { color: var(--warn); background: var(--warn-soft); border-color: color-mix(in oklab, var(--warn) 25%, transparent); }
 .chip--danger { color: var(--danger); background: var(--danger-soft); border-color: color-mix(in oklab, var(--danger) 25%, transparent); }
 .chip--plain { color: var(--fg-muted); background: color-mix(in oklab, var(--line) 45%, transparent); border-color: var(--line); }
+.chip--cap { color: var(--fg-muted); background: transparent; border-color: var(--line-strong); }
+.chip--cap.is-partial { opacity: .72; }
 
 .why {
   margin: 0;

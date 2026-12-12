@@ -1,0 +1,67 @@
+name: Sync data snapshot
+
+# 把 nxcmcc/nxcmcc 的 data/repos.json 快照到本仓库的 data.json。
+#
+# 为什么不在浏览器里直接拉远程 JSON：
+#   raw.githubusercontent.com 的 Fastly CDN 会按 Accept-Encoding 分出 gzip / identity
+#   两个缓存条目，浏览器（gzip）稳定命中旧版本，前端加时间戳也绕不过去。
+# 因此把跨仓库取数放到服务端（curl 走 identity），页面只读同源文件。
+
+on:
+  schedule:
+    - cron: "37 3 * * *"      # 每日 UTC 03:37 = 北京时间 11:37
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Pull latest repos.json
+        run: |
+          set -euo pipefail
+          URL="https://raw.githubusercontent.com/nxcmcc/nxcmcc/main/data/repos.json"
+          for i in 1 2 3 4 5; do
+            if curl -fsSL --max-time 30 -H 'Cache-Control: no-cache' "$URL?v=$(date +%s)" -o /tmp/repos.json \
+               && jq -e 'type == "array" and length > 0' /tmp/repos.json > /dev/null; then
+              echo "拉取成功（第 $i 次）"
+              break
+            fi
+            echo "第 $i 次失败，重试"; sleep 5
+          done
+          jq -e 'type == "array" and length > 0' /tmp/repos.json > /dev/null
+          printf '%s\n' "$(jq '.' /tmp/repos.json)" > data.json
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "::notice::数据快照无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "chore(data): 同步索引快照 $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Job summary
+        if: always()
+        run: |
+          {
+            echo "### 数据快照"
+            echo ""
+            echo "| 项 | 值 |"
+            echo "|---|---|"
+            echo "| 条目数 | $(jq 'length' data.json) |"
+            echo "| 含能力标签 | $(jq '[.[] | select(.caps != null)] | length' data.json) |"
+            echo "| 文件大小 | $(wc -c < data.json) B |"
+          } >> "$GITHUB_STEP_SUMMARY"

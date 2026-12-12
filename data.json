@@ -9,14 +9,20 @@
     "why": "高吞吐 serving 事实基线，PagedAttention / 连续批处理；生态兼容性最好",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 98679,
+    "upstream_stars": 98681,
     "license": "Apache-2.0",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 7558
+    "behind_by": 7559,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": true
+    }
   },
   {
     "name": "sglang",
@@ -35,7 +41,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 8301
+    "behind_by": 8301,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": true
+    }
   },
   {
     "name": "DeepInfer",
@@ -47,14 +59,20 @@
     "why": "DeepSeek 官方大规模推理框架，MoE / 超长序列的第一手参考",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 27996,
+    "upstream_stars": 27997,
     "license": "Apache-2.0",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-10",
     "my_pushed": "2026-10-21",
-    "behind_by": 6
+    "behind_by": 6,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": true
+    }
   },
   {
     "name": "MindIE-LLM",
@@ -73,7 +91,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-11-19",
     "my_pushed": "2026-08-12",
-    "behind_by": 2
+    "behind_by": 2,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": true
+    }
   },
   {
     "name": "gpustack",
@@ -92,7 +116,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-09-15",
-    "behind_by": 608
+    "behind_by": 608,
+    "caps": {
+      "private": true,
+      "fullstack": true,
+      "api": true,
+      "compress": "partial"
+    }
   },
   {
     "name": "LlamaFactory",
@@ -111,7 +141,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-11",
     "my_pushed": "2026-08-10",
-    "behind_by": 61
+    "behind_by": 61,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": "partial",
+      "compress": true
+    }
   },
   {
     "name": "tilelang",
@@ -130,7 +166,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-10",
     "my_pushed": "2026-08-13",
-    "behind_by": 421
+    "behind_by": 421,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": false,
+      "compress": "partial"
+    }
   },
   {
     "name": "dify",
@@ -149,7 +191,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 3644
+    "behind_by": 3644,
+    "caps": {
+      "private": true,
+      "fullstack": true,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "ragflow",
@@ -161,14 +209,20 @@
     "why": "深度文档理解（版面/表格/OCR）最强，复杂 PDF 知识库明显优于通用方案",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 95461,
+    "upstream_stars": 95463,
     "license": "Apache-2.0",
     "lang": "Go",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-14",
-    "behind_by": 3418
+    "behind_by": 3419,
+    "caps": {
+      "private": true,
+      "fullstack": true,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "FastGPT",
@@ -187,7 +241,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 1109
+    "behind_by": 1109,
+    "caps": {
+      "private": true,
+      "fullstack": true,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "deepseek-harness",
@@ -199,14 +259,20 @@
     "why": "「一切皆插件」的 Agent 运行时，架构参考价值极高",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 293684,
+    "upstream_stars": 293688,
     "license": "MIT",
     "lang": "TypeScript",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-11",
     "my_pushed": "2026-08-13",
-    "behind_by": 19310
+    "behind_by": 19310,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "langchain",
@@ -218,14 +284,20 @@
     "why": "模型/工具/检索的统一抽象层，生态最广，适合做集成层",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 150683,
+    "upstream_stars": 150684,
     "license": "MIT",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 814
+    "behind_by": 814,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": false,
+      "compress": false
+    }
   },
   {
     "name": "pi",
@@ -237,14 +309,20 @@
     "why": "统一 LLM API + Agent 循环 + TUI 的编码 Agent 工具箱，可扩展性设计值得学",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 126831,
+    "upstream_stars": 126832,
     "license": "MIT",
     "lang": "TypeScript",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 6666
+    "behind_by": 6666,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "langgraph",
@@ -263,7 +341,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-12",
-    "behind_by": 376
+    "behind_by": 376,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": false,
+      "compress": false
+    }
   },
   {
     "name": "awesome-deepseek-agent",
@@ -282,7 +366,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-09-17",
     "my_pushed": "2026-06-17",
-    "behind_by": 5
+    "behind_by": 5,
+    "caps": {
+      "private": false,
+      "fullstack": false,
+      "api": false,
+      "compress": false
+    }
   },
   {
     "name": "modelscope",
@@ -301,7 +391,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-11-26",
     "my_pushed": "2026-08-04",
-    "behind_by": 36
+    "behind_by": 36,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": "partial"
+    }
   },
   {
     "name": "huggingface_hub",
@@ -320,7 +416,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-12",
-    "behind_by": 402
+    "behind_by": 402,
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "ComfyUI",
@@ -332,14 +434,20 @@
     "why": "节点式扩散模型工作流，图像/视频生成的事实标准；**GPL-3.0，商用需评估**",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 150961,
+    "upstream_stars": 150962,
     "license": "GPL-3.0",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "upstream_pushed": "2026-12-12",
     "my_pushed": "2026-08-13",
-    "behind_by": 774
+    "behind_by": 774,
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": "partial"
+    }
   },
   {
     "name": "cka-pre",
@@ -358,7 +466,13 @@
     "ahead_by": 0,
     "upstream_pushed": "2018-03-27",
     "my_pushed": "2018-03-27",
-    "behind_by": 0
+    "behind_by": 0,
+    "caps": {
+      "private": false,
+      "fullstack": false,
+      "api": false,
+      "compress": false
+    }
   },
   {
     "name": "litellm",
@@ -370,14 +484,20 @@
     "why": "**L1 接入层**：虚拟 key + 预算 + 限流 + 多上游 fallback，一周内能对外发 key；注意它的负载均衡是权重/轮询级，**不理解 KV cache**",
     "scenario": "📝 待补",
     "notes": null,
-    "upstream_stars": 64982,
+    "upstream_stars": 64983,
     "license": "NOASSERTION",
     "lang": "Python",
     "archived": false,
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-12-12"
+    "my_pushed": "2026-12-12",
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "gateway-api-inference-extension",
@@ -396,7 +516,13 @@
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-11-30",
-    "my_pushed": "2026-11-30"
+    "my_pushed": "2026-11-30",
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "aibrix",
@@ -415,7 +541,13 @@
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-12-12"
+    "my_pushed": "2026-12-12",
+    "caps": {
+      "private": true,
+      "fullstack": "partial",
+      "api": true,
+      "compress": "partial"
+    }
   },
   {
     "name": "Mooncake",
@@ -434,7 +566,13 @@
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-12-12"
+    "my_pushed": "2026-12-12",
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": "partial",
+      "compress": "partial"
+    }
   },
   {
     "name": "kueue",
@@ -453,7 +591,13 @@
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-12-12",
-    "my_pushed": "2026-12-12"
+    "my_pushed": "2026-12-12",
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": false
+    }
   },
   {
     "name": "volcano",
@@ -472,6 +616,12 @@
     "ahead_by": 0,
     "behind_by": 0,
     "upstream_pushed": "2026-12-09",
-    "my_pushed": "2026-12-09"
+    "my_pushed": "2026-12-09",
+    "caps": {
+      "private": true,
+      "fullstack": false,
+      "api": true,
+      "compress": false
+    }
   }
 ]

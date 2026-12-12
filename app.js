@@ -3,10 +3,11 @@
  */
 'use strict';
 
-const SOURCES = [
-  'https://raw.githubusercontent.com/nxcmcc/nxcmcc/main/data/repos.json',
-  './data.json',
-];
+// 单一数据源：同源 data.json。
+// 曾经直接在浏览器里 fetch raw.githubusercontent.com 拉最新数据，但实测该 CDN
+// 按 Accept-Encoding 分出 gzip/identity 两个缓存条目，浏览器（gzip）会稳定拿到旧版本，
+// 加时间戳也无法绕过。改为由 Actions 在服务端同步快照（见 .github/workflows/sync-data.yml）。
+const DATA_URL = './data.json';
 
 const CATEGORIES = ['推理服务', '微调与算子', 'RAG与应用平台', 'Agent框架', '模型与工具链', '推理集群'];
 const ARCHIVE = '归档';
@@ -26,7 +27,15 @@ const LICENSE_LABEL = {
 
 const PERMISSIVE = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|Unlicense|MPL-2\.0|0BSD)$/;
 
-const state = { data: [], cat: '全部', q: '', sort: 'stars', source: '' };
+// 能力标签：仅从公开文档推断，非实测（与 README 的说明保持一致）
+const CAPS = [
+  { key: 'private', label: '私域', hint: '可完全离线/私有化部署，不依赖厂商云服务' },
+  { key: 'fullstack', label: '全栈', hint: '自带管理界面与端到端链路，能独立成站' },
+  { key: 'api', label: 'API', hint: '对外提供可集成接口（非纯 SDK 或纯文档）' },
+  { key: 'compress', label: '压缩', hint: '提供量化、压缩或显存优化能力' },
+];
+
+const state = { data: [], cat: '全部', q: '', sort: 'stars', source: '', caps: new Set() };
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -81,23 +90,19 @@ async function fetchJson(url, timeout = 4500) {
 }
 
 async function load() {
-  for (const url of SOURCES) {
-    try {
-      const data = await fetchJson(url);
-      if (Array.isArray(data) && data.length) {
-        return { data, source: url.startsWith('http') ? '远程（GitHub raw）' : '本地快照' };
-      }
-    } catch (err) {
-      console.warn('[data] 加载失败，回退下一个源：', url, err.message);
-    }
-  }
-  throw new Error('所有数据源都不可用');
+  const data = await fetchJson(DATA_URL);
+  if (!Array.isArray(data) || !data.length) throw new Error('数据文件为空');
+  return { data, source: '同源快照（Actions 每日同步）' };
 }
 
 /* ------------------------------------------------------------ 渲染 */
 
 function matches(entry) {
   if (state.cat !== '全部' && entry.category !== state.cat) return false;
+  for (const key of state.caps) {
+    const value = (entry.caps || {})[key];
+    if (value !== true && value !== 'partial') return false;
+  }
   if (!state.q) return true;
   const hay = [entry.name, entry.upstream, entry.why, entry.lang]
     .join(' ')
@@ -143,6 +148,15 @@ function card(entry) {
   const lic = entry.license || 'NONE';
   chips.append(chip(LICENSE_LABEL[lic] || lic, licenseClass(lic)));
   if (entry.lang) chips.append(chip(entry.lang, 'plain'));
+
+  CAPS.forEach((cap) => {
+    const value = (entry.caps || {})[cap.key];
+    if (value !== true && value !== 'partial') return;
+    const el = chip(cap.label + (value === 'partial' ? '*' : ''), 'cap');
+    if (value === 'partial') el.classList.add('is-partial');
+    el.title = cap.hint + (value === 'partial' ? '（部分支持）' : '');
+    chips.append(el);
+  });
   if (entry.ahead_by > 0) chips.append(chip(`本地 +${entry.ahead_by} 提交`, 'ok'));
   if (entry.archived) chips.append(chip('已归档', 'warn'));
 
@@ -205,6 +219,7 @@ function renderStats(data) {
     ['项目', active.length],
     ['方向', CATEGORIES.filter((c) => active.some((d) => d.category === c)).length],
     ['上游累计 star', fmtNum(stars)],
+    ['可私有化部署', active.filter((d) => (d.caps || {}).private === true).length],
   ];
 
   $('#stats').innerHTML = items
@@ -237,6 +252,34 @@ function renderFilters(data) {
   });
 }
 
+function renderCapFilters(data) {
+  const active = data.filter((d) => d.category !== ARCHIVE);
+  const nav = $('#capfilters');
+  nav.innerHTML = '';
+
+  CAPS.forEach((cap) => {
+    const n = active.filter((d) => {
+      const v = (d.caps || {})[cap.key];
+      return v === true || v === 'partial';
+    }).length;
+    if (!n) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.title = cap.hint;
+    btn.setAttribute('aria-pressed', String(state.caps.has(cap.key)));
+    btn.innerHTML = `${cap.label}<span class="count">${n}</span>`;
+    btn.addEventListener('click', () => {
+      if (state.caps.has(cap.key)) state.caps.delete(cap.key);
+      else state.caps.add(cap.key);
+      syncHash();
+      renderCapFilters(state.data);
+      render();
+    });
+    nav.append(btn);
+  });
+}
+
 function render() {
   const host = $('#sections');
   host.innerHTML = '';
@@ -252,7 +295,7 @@ function render() {
   });
 
   // 归档项目不参与筛选，仅在无筛选条件时以弱化样式出现
-  if (state.cat === '全部' && !state.q) {
+  if (state.cat === '全部' && !state.q && state.caps.size === 0) {
     const archived = sortEntries(state.data.filter((d) => d.category === ARCHIVE));
     if (archived.length) {
       host.append(section(ARCHIVE, archived));
@@ -269,6 +312,7 @@ function syncHash() {
   const parts = [];
   if (state.cat !== '全部') parts.push(`cat=${encodeURIComponent(state.cat)}`);
   if (state.q) parts.push(`q=${encodeURIComponent(state.q)}`);
+  if (state.caps.size) parts.push(`caps=${[...state.caps].join(',')}`);
   const hash = parts.length ? `#${parts.join('&')}` : '';
   history.replaceState(null, '', hash || location.pathname + location.search);
 }
@@ -283,6 +327,12 @@ function readHash() {
   if (q) {
     state.q = q;
     $('#q').value = q;
+  }
+  const capParam = params.get('caps');
+  if (capParam) {
+    capParam.split(',').forEach((k) => {
+      if (CAPS.some((c) => c.key === k)) state.caps.add(k);
+    });
   }
 }
 
@@ -331,6 +381,7 @@ function bind() {
 
     renderStats(data);
     renderFilters(data);
+    renderCapFilters(data);
     render();
     $('#meta').textContent =
       `${data.length} 条记录 · 数据源：${source} · 加载于 ${new Date().toLocaleString('zh-CN', { hour12: false })}`;
