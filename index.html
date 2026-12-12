@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM 工程化工具精选索引 · nxcmcc</title>
+<meta name="description" content="推理服务 / 微调训练 / RAG 应用 / Agent 框架的开源工具精选：选型理由、许可证、落地验证场景。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⚙️</text></svg>">
+<link rel="canonical" href="https://nxcmcc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LLM 工程化工具精选索引 · nxcmcc">
+<meta property="og:description" content="推理服务 / 微调训练 / RAG 应用 / Agent 框架的开源工具精选：选型理由、许可证、落地验证场景。">
+<meta property="og:url" content="https://nxcmcc.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">nxcmcc · curated index</p>
+    <h1>LLM 工程化工具精选索引</h1>
+    <p class="lede">
+      推理服务 · 微调训练 · RAG 应用 · Agent 框架 ——
+      不追求“最全”，只记录 <strong>为什么选它</strong> 和 <strong>在什么场景验证过</strong>。
+    </p>
+    <ul class="stats" id="stats" aria-live="polite"></ul>
+    <p class="disclaimer">
+      本页由个人独立维护，为个人技术收藏与整理，<strong>非任何机构的官方账号</strong>；
+      文中提及的单位仅用于说明维护者职业背景，不构成背书。
+      <a href="https://github.com/nxcmcc/nxcmcc#免责声明与使用条款" target="_blank" rel="noopener">完整声明 →</a>
+    </p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <nav class="filters" id="filters" aria-label="按分类筛选"></nav>
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.7 10.3a6 6 0 1 0-1.4 1.4l3 3a1 1 0 0 0 1.4-1.4l-3-3ZM10 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+        <input id="q" type="search" placeholder="搜索项目 / 关键词（按 / 聚焦）" autocomplete="off" spellcheck="false">
+      </label>
+      <select id="sort" aria-label="排序方式">
+        <option value="stars">按上游 star</option>
+        <option value="name">按名称</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <div id="sections"></div>
+  <p class="empty" id="empty" hidden>没有匹配的项目，换个关键词试试。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>
+      数据源 <a href="https://github.com/nxcmcc/nxcmcc/blob/main/data/repos.json" target="_blank" rel="noopener">data/repos.json</a>
+      · 由 <a href="https://github.com/nxcmcc/nxcmcc/blob/main/scripts/sync.py" target="_blank" rel="noopener">sync.py</a> 每日自动刷新
+      · 源码 <a href="https://github.com/nxcmcc/nxcmcc" target="_blank" rel="noopener">nxcmcc/nxcmcc</a>
+    </p>
+    <p class="meta" id="meta"></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
