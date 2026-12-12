@@ -8,7 +8,7 @@ const SOURCES = [
   './data.json',
 ];
 
-const CATEGORIES = ['推理服务', '微调与算子', 'RAG与应用平台', 'Agent框架', '模型与工具链'];
+const CATEGORIES = ['推理服务', '微调与算子', 'RAG与应用平台', 'Agent框架', '模型与工具链', '推理集群'];
 const ARCHIVE = '归档';
 
 // 分类展示名（内部 key 不动，避免影响 data/repos.json 与同步脚本）
